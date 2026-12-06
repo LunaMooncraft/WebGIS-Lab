@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Crescent moon, no background: a circle with an offset circle cut out (mask).
+       White by default (Safari ignores the media query below and stays white),
+       dark on light browser tabs where the browser supports it (Chrome, Firefox). -->
+  <style>
+    .moon { fill: #fff; }
+    @media (prefers-color-scheme: light) { .moon { fill: #0f172b; } }
+  </style>
+  <defs>
+    <mask id="cut">
+      <rect width="32" height="32" fill="#fff"/>
+      <circle cx="22" cy="10" r="11" fill="#000"/>
+    </mask>
+  </defs>
+  <circle class="moon" cx="15" cy="17" r="14" mask="url(#cut)"/>
+</svg>
