@@ -37,3 +37,15 @@ jobs:
 
       # Fails the run if anything is left that needs a manual fix.
       - run: npm run lint
+
+  # Runs the unit tests (Vitest). Separate job, so lint and tests report independently.
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
