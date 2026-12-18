@@ -16,3 +16,15 @@ Design tokens are shared with the portfolio (`src/tokens/theme.css`).
 npm install
 npm run dev
 ```
+
+## Lint
+
+```sh
+npm run lint      # report ESLint problems
+npm run lint:fix  # fix everything that can be fixed automatically
+```
+
+CI (`.github/workflows/ci.yml`) runs on every push and pull request. On a
+push it applies the auto-fixes and commits them back as "Apply ESLint
+auto-fixes" (run `git pull` before your next push). The run fails if problems
+remain that need a manual fix.
