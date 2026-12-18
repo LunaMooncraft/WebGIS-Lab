@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "eslint ."
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
@@ -17,7 +18,10 @@
   "devDependencies": {
     "@types/node": "^26.6.11",
     "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/tsconfig": "^0.9.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.13.0",
     "typescript": "~6.0.3",
     "vite": "^8.4.1",
     "vue-tsc": "^3.4.0"
