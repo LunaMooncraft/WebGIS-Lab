@@ -1,0 +1,39 @@
+# Checks code quality on every push and pull request.
+# Runs separately from deploy.yml, which only builds and publishes main.
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # needed to push the auto-fix commit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      # On pushes: let ESLint fix what it can. "|| true" keeps going if
+      # unfixable errors remain, so the fixable part still gets committed.
+      - if: github.event_name == 'push'
+        run: npm run lint:fix || true
+
+      # Commit the fixes back to the branch, only if something changed.
+      # Pushes made with the default token do not start a new CI run, so this cannot loop.
+      - if: github.event_name == 'push'
+        run: |
+          if git diff --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Apply ESLint auto-fixes"
+          git push
+
+      # Fails the run if anything is left that needs a manual fix.
+      - run: npm run lint
